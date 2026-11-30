@@ -106,8 +106,16 @@ func (a *API) items(w http.ResponseWriter, r *http.Request) {
 	switch r.Method {
 	case "GET":
 		q := r.URL.Query()
-		limit, _ := strconv.Atoi(q.Get("limit"))
-		offset, _ := strconv.Atoi(q.Get("offset"))
+		limit, err := positiveIntParam(r, "limit")
+		if err != nil {
+			writeError(w, 400, err.Error())
+			return
+		}
+		offset, err := positiveIntParam(r, "offset")
+		if err != nil {
+			writeError(w, 400, err.Error())
+			return
+		}
 		items, err := a.store.ListItems(db.ListParams{
 			Type:           q.Get("type"),
 			Tag:            q.Get("tag"),
@@ -528,7 +536,11 @@ func (a *API) search(w http.ResponseWriter, r *http.Request) {
 		writeError(w, 400, "q parameter is required")
 		return
 	}
-	limit, _ := strconv.Atoi(q.Get("limit"))
+	limit, err := positiveIntParam(r, "limit")
+	if err != nil {
+		writeError(w, 400, err.Error())
+		return
+	}
 	items, err := a.store.Search(db.SearchParams{
 		Query:       query,
 		Type:        q.Get("type"),
