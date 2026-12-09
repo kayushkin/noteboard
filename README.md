@@ -1,5 +1,7 @@
 # noteboard
 
+> **Archived on 2026-12-09.** This code moved into [llm-bridge-server](https://github.com/kayushkin/llm-bridge-server) on 2026-12-02 and lives at [`internal/tasktracking/notes`](https://github.com/kayushkin/llm-bridge-server/tree/main/internal/tasktracking/notes) (notes, ranked lists, workspaces) and [`internal/tasktracking/issues`](https://github.com/kayushkin/llm-bridge-server/tree/main/internal/tasktracking/issues) (todos). Make changes there; this repository is read-only.
+
 One store for notes, todos and ranked lists. API-first, built to be written to
 by programs rather than by a person in a text field.
 
